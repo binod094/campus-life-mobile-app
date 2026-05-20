@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Campus Life",
+    "slug": "campus-life",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#4F46E5"
+      }
+    },
+    "web": {},
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
