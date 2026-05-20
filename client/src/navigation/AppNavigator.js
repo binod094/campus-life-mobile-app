@@ -15,6 +15,8 @@ import CommentsScreen from '../screens/CommentsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import SavedEventsScreen from '../screens/SavedEventsScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import AdminPanelScreen from '../screens/AdminPanelScreen';
+import AdminEventFormScreen from '../screens/AdminEventFormScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -49,12 +51,34 @@ function MainTabs() {
   );
 }
 
+const linking = {
+  prefixes: ['http://localhost:8081'],
+  config: {
+    screens: {
+      Login: 'login',
+      Register: 'register',
+      Main: {
+        screens: {
+          Home: 'home',
+          Saved: 'saved',
+          Profile: 'profile',
+        },
+      },
+      EventDetail: 'event/:eventId',
+      Comments: 'event/:eventId/comments',
+      Settings: 'settings',
+      AdminPanel: 'admin',
+      AdminEventForm: 'admin/event',
+    },
+  },
+};
+
 export default function AppNavigator() {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const theme = useTheme();
 
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <Stack.Navigator
         screenOptions={{
           headerStyle: { backgroundColor: theme.colors.primary },
@@ -74,6 +98,8 @@ export default function AppNavigator() {
             <Stack.Screen name="EventDetail" component={EventDetailScreen} options={{ title: 'Event Details' }} />
             <Stack.Screen name="Comments" component={CommentsScreen} options={{ title: 'Comments' }} />
             <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
+            <Stack.Screen name="AdminPanel" component={AdminPanelScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="AdminEventForm" component={AdminEventFormScreen} options={({ route }) => ({ title: route.params?.event ? 'Edit Event' : 'New Event' })} />
           </>
         )}
       </Stack.Navigator>

@@ -58,6 +58,8 @@ export default function ProfileScreen({ navigation }) {
     }
   }
 
+  const isAdmin = user?.email === 'admin@gmail.com' || user?.role === 'admin';
+
   const menuItems = [
     { icon: 'calendar-outline',  label: 'My Events',       onPress: () => {} },
     { icon: 'bookmark-outline',  label: 'Saved Events',     onPress: () => navigation.navigate('Saved') },
@@ -134,6 +136,27 @@ export default function ProfileScreen({ navigation }) {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* Admin Panel — visible only to admin@gmail.com */}
+        {isAdmin && (
+          <View style={styles.section}>
+            <TouchableOpacity
+              style={styles.menuItem}
+              onPress={() => navigation.navigate('AdminPanel')}
+            >
+              <View style={styles.menuLeft}>
+                <View style={[styles.menuIcon, { backgroundColor: '#EEF2FF' }]}>
+                  <Ionicons name="shield-checkmark-outline" size={18} color={theme.colors.primary} />
+                </View>
+                <View>
+                  <Text style={styles.menuLabel}>Admin Panel</Text>
+                  <Text style={styles.menuSub}>Manage events</Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={theme.colors.subtext} />
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* Log Out */}
         <View style={styles.section}>
@@ -226,5 +249,6 @@ function makeStyles(theme) {
       justifyContent: 'center',
     },
     menuLabel: { fontSize: 15, color: theme.colors.text, fontWeight: '500' },
+    menuSub: { fontSize: 11, color: theme.colors.subtext, marginTop: 1 },
   });
 }
